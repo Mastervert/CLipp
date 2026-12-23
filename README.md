@@ -13,7 +13,7 @@
 
 ## Features
 
-- **Bouncing "C P" Floating Message-Bubble Widget:** Always-on-top, non-focus-stealing floating icon that gently bounces on new copies, snaps smoothly to the left or right screen edge, hides automatically in fullscreen apps, and supports **drag-down-to-hide** or **right-click to hide** (toggleable anytime from the System Tray).
+- **Bouncing "CP" Floating Message-Bubble Widget:** Always-on-top, non-focus-stealing floating icon that gently bounces on new copies, snaps smoothly to the left or right screen edge, hides automatically in fullscreen apps, and supports **drag-down-to-hide** or **right-click to hide** (toggleable anytime from the System Tray).
 - **Local Encryption at Rest:** Clips, custom headings, and folder names are encrypted locally in SQLite using **AES-256-GCM** with keys derived from your master password via **`scrypt`** (`N=16384, r=8, p=1`). Deduplication uses keyed **HMAC-SHA256** so duplicate copies bump to the top without storing plaintext hashes.
 - **Password Manager Protection:** Automatically detects and skips Windows confidential clipboard markers (`ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory`, and `Clipboard Viewer Ignore`).
 - **Light, Dark & System Themes:** Material You–inspired light-blue Light mode, sleek slate/blue Dark mode, and automatic OS theme sync, plus a one-click Sun/Moon toggle.
