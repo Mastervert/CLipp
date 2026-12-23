@@ -13,7 +13,7 @@ const RELEASES_URL = 'https://github.com/Mastervert/CLipp/releases'
 const SECURITY_MD_URL = 'https://github.com/Mastervert/CLipp/blob/main/SECURITY.md'
 const ADVISORIES_URL = 'https://github.com/Mastervert/CLipp/security/advisories'
 const LICENSE_URL = 'https://github.com/Mastervert/CLipp/blob/main/LICENSE'
-const SITE_URL = 'https://clipp-windows.vercel.app/'
+const SITE_URL = 'https://mastervert.github.io/CLipp/'
 const SHA256_CHECKSUM = '28ecb617bb196b3d3808787648120ea52b1b7f9d73c981f71da7d416c6f5f68c'
 const POWERSHELL_CMD = 'Get-FileHash .\\CLipp-1.1.0-Setup-x64.exe -Algorithm SHA256'
 
