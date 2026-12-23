@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f8ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+    <title>CLipp — Private Windows Clipboard Manager</title>
+    <meta
+      name="description"
+      content="Never lose what you copied. CLipp is a free, open-source Windows 10 & 11 clipboard manager for text and links, encrypted locally on your PC with zero cloud sync."
+    />
+    <meta property="og:title" content="CLipp — Private Windows Clipboard Manager" />
+    <meta
+      property="og:description"
+      content="Free, open-source Windows 10 & 11 clipboard manager for text and links. Encrypted locally on your PC with a floating CP bubble, folders, and quick-number paste."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://clipp-windows.vercel.app/" />
+    <meta property="og:image" content="https://clipp-windows.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CLipp — Private Windows Clipboard Manager" />
+    <meta
+      name="twitter:description"
+      content="Never lose what you copied. Free, local-only Windows 10 & 11 clipboard manager for text and links, encrypted on your PC."
+    />
+    <meta name="twitter:image" content="https://clipp-windows.vercel.app/og-image.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('clipp-site-theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body class="font-sans antialiased selection:bg-[var(--accent-soft-bg)] selection:text-[var(--accent-soft-text)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

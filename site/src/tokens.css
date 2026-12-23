@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * CLipp Three-Layer Design Token Architecture
+ * Primitive -> Semantic -> Component (Windows 11 Mica / Material You Blue)
+ * ============================================================================ */
+:root {
+  color-scheme: light;
+  /* 1. Primitive Tokens */
+  --p-blue-700: #1d4ed8;
+  --p-blue-600: #2563eb;
+  --p-blue-500: #4c82f7;
+  --p-blue-400: #60a5fa;
+  --p-blue-300: #93c5fd;
+  --p-blue-200: #bfdbfe;
+  --p-blue-100: #e6f0ff;
+  --p-blue-50: #f4f8ff;
+
+  --p-white: #ffffff;
+  --p-mist-50: #f7faff;
+  --p-mist-100: #edf3ff;
+  --p-mist-200: #d7e4fb;
+  --p-mist-300: #b8cef5;
+  --p-slate-600: #475569;
+  --p-slate-500: #52627a;
+  --p-slate-300: #cbd5e1;
+  --p-slate-900: #0f172a;
+  --p-night-950: #0b1120;
+  --p-night-900: #11192b;
+  --p-night-800: #182338;
+  --p-night-700: #22304b;
+
+  --p-emerald-700: #047857;
+  --p-emerald-600: #059669;
+  --p-emerald-300: #6ee7b7;
+  --p-emerald-50: #ecfdf5;
+
+  --p-amber-800: #92400e;
+  --p-amber-700: #b45309;
+  --p-amber-300: #fcd34d;
+  --p-amber-50: #fffbeb;
+
+  /* 2. Semantic Tokens (Light Mode) */
+  --surface-canvas: var(--p-blue-50);
+  --surface-card: var(--p-white);
+  --surface-muted: var(--p-mist-100);
+  --surface-elevated: var(--p-white);
+  --surface-nav: rgba(244, 248, 255, 0.86);
+
+  --border-subtle: var(--p-mist-200);
+  --border-strong: var(--p-mist-300);
+  --border-accent: rgba(37, 99, 235, 0.32);
+
+  --text-primary: var(--p-slate-900);
+  --text-secondary: var(--p-slate-600);
+  --text-muted: var(--p-slate-500);
+  --text-on-accent: var(--p-white);
+
+  --accent-primary: var(--p-blue-600);
+  --accent-hover: var(--p-blue-700);
+  --accent-bubble-start: var(--p-blue-500);
+  --accent-bubble-end: var(--p-blue-600);
+  --accent-soft-bg: var(--p-blue-100);
+  --accent-soft-text: var(--p-blue-700);
+
+  --status-success-bg: var(--p-emerald-50);
+  --status-success-text: var(--p-emerald-700);
+  --status-success-border: #a7f3d0;
+  --status-success-solid: var(--p-emerald-600);
+
+  --status-warning-bg: var(--p-amber-50);
+  --status-warning-text: var(--p-amber-800);
+  --status-warning-border: #fde68a;
+
+  /* 3. Component Elevation & Radii */
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.05);
+  --shadow-elevated: 0 20px 44px -14px rgba(37, 99, 235, 0.18), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-cta: 0 8px 20px -4px rgba(37, 99, 235, 0.42);
+  --ambient-glow: radial-gradient(ellipse 68% 48% at 50% -12%, rgba(76, 130, 247, 0.14), transparent);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: var(--p-night-950);
+  --surface-card: var(--p-night-900);
+  --surface-muted: var(--p-night-800);
+  --surface-elevated: var(--p-night-900);
+  --surface-nav: rgba(11, 17, 32, 0.86);
+
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.34);
+  --border-accent: rgba(96, 165, 250, 0.42);
+
+  --text-primary: #f8fafc;
+  --text-secondary: var(--p-slate-300);
+  --text-muted: #9eb0c7;
+  --text-on-accent: var(--p-white);
+
+  --accent-primary: #3b76f6;
+  --accent-hover: #2563eb;
+  --accent-bubble-start: var(--p-blue-500);
+  --accent-bubble-end: var(--p-blue-600);
+  --accent-soft-bg: rgba(59, 130, 246, 0.18);
+  --accent-soft-text: var(--p-blue-300);
+
+  --status-success-bg: rgba(5, 150, 105, 0.18);
+  --status-success-text: var(--p-emerald-300);
+  --status-success-border: rgba(52, 211, 153, 0.36);
+  --status-success-solid: var(--p-emerald-600);
+
+  --status-warning-bg: rgba(180, 83, 9, 0.22);
+  --status-warning-text: var(--p-amber-300);
+  --status-warning-border: rgba(251, 191, 36, 0.34);
+
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.32);
+  --shadow-elevated: 0 24px 48px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(96, 165, 250, 0.16);
+  --shadow-cta: 0 8px 22px -4px rgba(59, 118, 246, 0.46);
+  --ambient-glow: radial-gradient(ellipse 68% 48% at 50% -12%, rgba(76, 130, 247, 0.2), transparent);
+}
+
+/* Scoped Component Tokens for the Interactive Hero Preview (decoupled from page theme) */
+.preview-light {
+  --pv-bg: #f7faff;
+  --pv-card: #ffffff;
+  --pv-input: #ffffff;
+  --pv-footer: #eef4ff;
+  --pv-border: #d7e4fb;
+  --pv-border-hover: #7aa7f9;
+  --pv-text: #0f172a;
+  --pv-subtext: #475569;
+  --pv-meta: #52627a;
+  --pv-link: #1d4ed8;
+  --pv-badge-bg: #e6f0ff;
+  --pv-badge-text: #1d4ed8;
+  --pv-badge-border: #bfd5fa;
+  --pv-pin-bg: #fef3c7;
+  --pv-pin-text: #92400e;
+  --pv-copied-bg: #ecfdf5;
+  --pv-copied-border: #6ee7b7;
+}
+
+.preview-dark {
+  --pv-bg: #0f172a;
+  --pv-card: #182338;
+  --pv-input: #11192b;
+  --pv-footer: #0b1120;
+  --pv-border: rgba(148, 163, 184, 0.24);
+  --pv-border-hover: #60a5fa;
+  --pv-text: #f8fafc;
+  --pv-subtext: #cbd5e1;
+  --pv-meta: #9eb0c7;
+  --pv-link: #93c5fd;
+  --pv-badge-bg: rgba(59, 130, 246, 0.22);
+  --pv-badge-text: #93c5fd;
+  --pv-badge-border: rgba(96, 165, 250, 0.36);
+  --pv-pin-bg: rgba(217, 119, 6, 0.24);
+  --pv-pin-text: #fcd34d;
+  --pv-copied-bg: rgba(5, 150, 105, 0.24);
+  --pv-copied-border: rgba(52, 211, 153, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
+/* Global accessible keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Staggered bouncing C P animation matching CLipp desktop widget */
+@keyframes clipp-cp-bounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  35% {
+    transform: translateY(-4.5px);
+  }
+  65% {
+    transform: translateY(1.2px);
+  }
+}
+
+.group:hover .cp-bounce-c,
+.cp-bounce-c-active {
+  animation: clipp-cp-bounce 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 0ms both;
+}
+
+.group:hover .cp-bounce-p,
+.cp-bounce-p-active {
+  animation: clipp-cp-bounce 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 95ms both;
+}
+
+/* Safe IntersectionObserver reveal: visible by default unless JS opts in */
+.reveal-block {
+  transition: opacity 420ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal-ready='true'] .reveal-block[data-visible='false'] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-reveal-ready='true'] .reveal-block[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .group:hover .cp-bounce-c,
+  .cp-bounce-c-active,
+  .group:hover .cp-bounce-p,
+  .cp-bounce-p-active {
+    animation: none !important;
+  }
+
+  .reveal-block,
+  [data-reveal-ready='true'] .reveal-block[data-visible='false'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

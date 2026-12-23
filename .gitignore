@@ -4,6 +4,7 @@ node_modules/
 # Build & packaging outputs
 out/
 dist/
+site/dist/
 release/
 
 # SQLite database & WAL files
@@ -28,3 +29,7 @@ Thumbs.db
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Local Antigravity skills
+.agents/
+skills-lock.json
