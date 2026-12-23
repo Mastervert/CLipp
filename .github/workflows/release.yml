@@ -32,12 +32,12 @@ jobs:
         run: npm run build
 
       - name: Build Windows NSIS installer
-        run: npm run build:win
+        run: npm run build:win -- --publish never
 
       - name: Generate SHA256SUMS.txt
         shell: pwsh
         run: |
-          $exeFiles = Get-ChildItem -Path "dist" -Filter "*.exe" -File
+          $exeFiles = Get-ChildItem -Path "dist" -Filter "*.exe" -File | Where-Object { $_.Name -notlike "*__uninstaller*" }
           if ($exeFiles.Count -eq 0) {
             throw "No .exe installer found in dist/"
           }
@@ -54,5 +54,5 @@ jobs:
           draft: true
           generate_release_notes: true
           files: |
-            dist/*.exe
+            dist/*-Setup-*.exe
             dist/SHA256SUMS.txt
