@@ -1,0 +1,56 @@
+appId: com.clipp.desktop
+productName: CLipp
+copyright: Copyright © 2026 Raphael
+# better-sqlite3@13 and koffi@3 ship ABI-stable Node-API prebuilds (.node);
+# skipping npmRebuild avoids unnecessary node-gyp C++ compilation on Windows.
+npmRebuild: false
+directories:
+  buildResources: assets
+  output: dist
+files:
+  - out/**/*
+  - package.json
+  - node_modules/**/*
+  - '!**/.vscode/*'
+  - '!**/.github/*'
+  - '!src/*'
+  - '!dist/*'
+  - '!electron.vite.config.*'
+  - '!tailwind.config.*'
+  - '!postcss.config.*'
+  - '!tsconfig.json'
+  - '!**/*.db'
+  - '!**/*.db-wal'
+  - '!**/*.db-shm'
+  - '!**/*.sqlite'
+  - '!**/*.sqlite3'
+  - '!**/.env'
+  - '!**/.env.*'
+  - '!**/*.tsbuildinfo'
+extraResources:
+  - from: assets/
+    to: assets/
+    filter:
+      - '*.png'
+      - '*.ico'
+asarUnpack:
+  - '**/*.node'
+win:
+  executableName: CLipp
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${productName}-${version}-Setup-x64.${ext}
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  shortcutName: CLipp
+  uninstallDisplayName: CLipp
+  createDesktopShortcut: true
+  createStartMenuShortcut: true

@@ -1,0 +1,46 @@
+{
+  "name": "clipp",
+  "version": "1.1.0",
+  "description": "CLipp — Secure, local-first Windows desktop clipboard manager for Text & Links with AES-256-GCM encryption and a floating message-bubble widget.",
+  "private": true,
+  "author": "Raphael",
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/Mastervert/CLipp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mastervert/CLipp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mastervert/CLipp/issues"
+  },
+  "main": "./out/main/index.js",
+  "scripts": {
+    "postinstall": "node --dns-result-order=ipv4first --no-network-family-autoselection node_modules/electron/install.js",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "build:win": "electron-builder --win",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0",
+    "electron-vite": "^6.0.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

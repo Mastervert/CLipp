@@ -1,0 +1,58 @@
+name: Release Windows Installer
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Build application bundles
+        run: npm run build
+
+      - name: Build Windows NSIS installer
+        run: npm run build:win
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $exeFiles = Get-ChildItem -Path "dist" -Filter "*.exe" -File
+          if ($exeFiles.Count -eq 0) {
+            throw "No .exe installer found in dist/"
+          }
+          $lines = foreach ($file in $exeFiles) {
+            $hash = (Get-FileHash -Path $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($file.Name)"
+          }
+          Set-Content -Path "dist/SHA256SUMS.txt" -Value $lines -Encoding ascii
+          Get-Content "dist/SHA256SUMS.txt"
+
+      - name: Create Draft GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
