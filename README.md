@@ -29,7 +29,7 @@
 ## Download & Installation (Windows Only)
 
 CLipp is built for **Windows 10 / 11 (x64)**.  
-Approximate size: **~70–90 MB** installer (`.exe`), **~150–250 MB** installed on disk (includes the Electron runtime).
+Approximate size: **~129 MB** installer (`.exe`), **~150–250 MB** installed on disk (includes the Electron runtime).
 
 1. Download the latest Windows installer (`CLipp-*-Setup-x64.exe`) and `SHA256SUMS.txt` from **[GitHub Releases](https://github.com/Mastervert/CLipp/releases)**.
 2. **Verify the download checksum (recommended)** in PowerShell:
